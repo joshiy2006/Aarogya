@@ -1,0 +1,47 @@
+{% extends "admin_dashboard.html" %}
+
+{% block title %}Add Doctor{% endblock %}
+
+{% block content %}
+  <div class="form-container">
+    <h2>Add New Doctor</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin.add_doctor') }}">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter full name" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone" placeholder="Enter phone number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Phone number must be exactly 10 digits">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter email address" required>
+
+    <label for="departments">Select Departments</label>
+    <select id="departments" name="departments" multiple>
+        {% for dept in departments %}
+        <option value="{{ dept.dept_id }}">{{ dept.dept_name }}</option>
+        {% endfor %}
+    </select>
+    <small class="hint">Hold Ctrl (Windows) or Command (Mac) to select multiple.</small>
+    
+    <label for="new_department">Or add new department</label>
+    <input type="text" id="new_department" name="new_department" placeholder="Enter new department name">
+
+      <button type="submit">Add Doctor</button>
+    </form>
+
+    <div class="extra-links">
+      <a href="{{ url_for('admin.admin_doctors') }}">← Back to Doctor List</a>
+    </div>
+  </div>
+{% endblock %}

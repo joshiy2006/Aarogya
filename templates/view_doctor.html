@@ -1,0 +1,54 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+
+<div class="doctor-profile-container">
+  <div class="doctor-profile-card">
+    <h2>Doctor Profile</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <table class="profile-table">
+      <tr>
+        <th>ID</th>
+        <td>{{ doctor.doctor_id }}</td>
+      </tr>
+      <tr>
+        <th>Name</th>
+        <td>{{ doctor.name }}</td>
+      </tr>
+      <tr>
+        <th>Doctor UID</th>
+        <td>{{ doctor.doctor_uid }}</td>
+      </tr>
+      <tr>
+        <th>Email</th>
+        <td>{{ doctor.email }}</td>
+      </tr>
+      <tr>
+        <th>Phone</th>
+        <td>{{ doctor.phone }}</td>
+      </tr>
+      <tr>
+        <th>Departments</th>
+        <td>
+          {% for dept in doctor.departments %}
+            {{ dept.dept_name }}{% if not loop.last %}, {% endif %}
+          {% endfor %}
+        </td>
+      </tr>
+    </table>
+
+    <div class="doctor-buttons">
+      <a href="{{ url_for('admin.admin_doctors') }}" class="btn back-btn">← Back to Doctors</a>
+      <a href="{{ url_for('admin.update_doctor', doctor_id=doctor.doctor_id) }}" class="btn edit-btn">Edit</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

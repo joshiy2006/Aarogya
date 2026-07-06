@@ -1,0 +1,150 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #f4fafb;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #00667D;
+    padding: 1rem 0;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+header .container {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.main-container {
+    padding-top: 120px; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.registration-form {
+    background: #ffffff;
+    padding: 2.5rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 102, 125, 0.25);
+    width: 80%;
+    max-width: 1000px;
+}
+
+.registration-form h2 {
+    color: #00667D;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.registration-form h3 {
+    color: #00667D;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #b8d6db;
+    padding-bottom: 4px;
+}
+
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    color: #00667D;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1.5px solid #b8d6db;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+
+button {
+    width: 100%;
+    background-color: #00667D;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* ---------- FLASH MESSAGE STYLES ---------- */
+
+.flash-messages {
+    margin: 15px auto;
+    width: 320px;
+}
+
+
+.alert {
+    display: block;                  
+    background-color: #f8d7da;        
+    color: #721c24;                   
+    border: 1px solid #f5c6cb;
+    padding: 10px 14px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+
+.alert.success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+
+.alert.warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border-color: #ffeeba;
+}
+
+
+.alert.info {
+    background-color: #cce5ff;
+    color: #004085;
+    border-color: #b8daff;
+}

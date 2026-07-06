@@ -1,0 +1,46 @@
+{% extends "admin_base.html" %}
+{% block title %}Edit Doctor{% endblock %}
+
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+<div class="doctor-form-container">
+  <div class="doctor-form-card">
+    <h2>Edit Doctor</h2>
+
+    <form method="POST" class="doctor-form">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" value="{{ doctor.name }}" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" value="{{ doctor.email }}" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10" minlength="10" value="{{ doctor.phone or '' }}" >
+
+      <label for="departments">Department(s)</label>
+      <select id="departments" name="departments" multiple>
+        {% for dept in departments %}
+          <option value="{{ dept.dept_id }}" 
+            {% if dept in doctor.departments %}selected{% endif %}>
+            {{ dept.dept_name }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Update Doctor</button>
+    </form>
+
+    <div class="form-actions">
+      <a href="{{ url_for('admin.view_doctor', doctor_id=doctor.doctor_id) }}" class="btn-back">← Cancel</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

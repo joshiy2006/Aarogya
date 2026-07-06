@@ -1,0 +1,69 @@
+{% extends "patient_base.html" %}
+{% block content %}
+
+<h2>Doctor Availability (Next 7 Days)</h2>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+<table class="availability-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Day</th>
+      <th>Available Slots</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for day in weekly_data %}
+    <tr>
+      <td>{{ day.date }}</td>
+      <td>{{ day.date.strftime('%A') }}</td>
+      <td>
+        {% for s in day.slots %}
+
+        <!-- AVAILABLE SLOT -->
+        {% if s.is_available %}
+          <form method="POST"
+                action="{{ url_for('patient.check_availability', doctor_id=doctor_id, patient_id=patient_id, old_appt_id=old_appt_id) }}"
+                style="display:inline;">
+            <input type="hidden" name="date" value="{{ day.date }}">
+            <input type="hidden" name="slot" value="{{ s.slot }}">
+            <button class="slot-btn">{{ s.slot }}{% if s.slot in ['9-10','11-12'] %} AM{% else %} PM{% endif %}</button>
+          </form>
+
+        <!-- DISABLED SLOT -->
+        {% else %}
+          <button class="slot-btn" disabled>
+            {{ s.slot }}
+            {% if s.is_past %}
+              (Past)
+            {% elif s.is_full %}
+              (Full)
+            {% else %}
+              (Unavailable)
+            {% endif %}
+          </button>
+        {% endif %}
+
+        {% endfor %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="doctor-buttons">
+  <a href="{{ url_for('patient.patient_doctors') }}" class="btn back-btn">← Back to Doctors</a>
+</div>
+
+{% endblock %}

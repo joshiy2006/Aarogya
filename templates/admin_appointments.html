@@ -1,0 +1,66 @@
+{% extends 'admin_base.html' %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+
+<div class="appointments-container">
+    <h2 class="page-title">All Appointments</h2>
+
+    <!-- Upcoming Appointments -->
+    <section class="appointment-section">
+        <h3 class="section-title upcoming-title">Upcoming Appointments</h3>
+
+        {% if upcoming %}
+            <ul class="appointment-list">
+                {% for appt in upcoming %}
+                <li class="appointment-item">
+                    <div class="appt-primary">
+                        <span class="appt-id">#{{ appt.appointment_id }}</span>
+                        <span class="appt-patient">{{ appt.patient_name }}</span>
+                        <span class="appt-arrow">→</span>
+                        <span class="appt-doctor">Dr. {{ appt.doctor_name }}</span>
+                    </div>
+
+                    <div class="appt-secondary">
+                        <span class="appt-date">{{ appt.appointment_date.strftime('%Y-%m-%d') }}</span>
+                        <span class="appt-time">{{ appt.time }}{% if appt.time in ['9-10','11-12'] %} AM{% else %} PM{% endif %}</span>
+                        <span class="appt-status status-booked">{{ appt.status }}</span>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-msg">No upcoming appointments.</p>
+        {% endif %}
+    </section>
+
+    <!-- Past Appointments -->
+    <section class="appointment-section">
+        <h3 class="section-title past-title">Past Appointments</h3>
+
+        {% if past %}
+            <ul class="appointment-list">
+                {% for appt in past %}
+                <li class="appointment-item">
+                    <div class="appt-primary">
+                        <span class="appt-id">#{{ appt.appointment_id }}</span>
+                        <span class="appt-patient">{{ appt.patient_name }}</span>
+                        <span class="appt-arrow">→</span>
+                        <span class="appt-doctor">Dr. {{ appt.doctor_name }}</span>
+                    </div>
+
+                    <div class="appt-secondary">
+                        <span class="appt-date">{{ appt.appointment_date.strftime('%Y-%m-%d') }}</span>
+                        <span class="appt-time">{{ appt.time }}{% if appt.time in ['9-10','11-12'] %} AM{% else %} PM{% endif %}</span>
+                        <span class="appt-status status-past">{{ appt.status }}</span>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-msg">No past appointments.</p>
+        {% endif %}
+    </section>
+
+</div>
+
+{% endblock %}

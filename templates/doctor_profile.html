@@ -1,0 +1,66 @@
+{% extends 'doctor_base.html' %}
+{% block content %}
+<div class="profile-container">
+  <h2>Doctor Profile</h2>
+
+  <form method="POST" action="{{ url_for('doctor.doctor_profile', doctor_id=doctor.doctor_id) }}" class="profile-form">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+      <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <div class="form-group">
+      <label>Doctor UID:</label>
+      <input type="text" value="{{ doctor.doctor_uid }}" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Name:</label>
+      <input type="text" value="{{ doctor.name }}" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Department(s):</label>
+      <input type="text" value="{% for dept in doctor.departments %}{{ dept.dept_name }}{% if not loop.last %}, {% endif %}{% endfor %}" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Email:</label>
+      <input type="email" name="email" value="{{ doctor.email }}">
+    </div>
+
+    <div class="form-group">
+      <label>Contact Number:</label>
+      <input type="text" name="phone" value="{{ doctor.phone }}" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Phone number must be exactly 10 digits">
+    </div>
+
+    <div class="form-group">
+      <button type="button" id="togglePasswordBtn" class="secondary-btn">Change Password</button>
+    </div>
+
+    <div class="form-group" id="passwordSection" style="display: none;">
+      <label>New Password:</label>
+      <input type="password" name="password" placeholder="Enter new password">
+    </div>
+
+    <button type="submit">Update Profile</button>
+  </form>
+</div>
+
+<script>
+document.getElementById('togglePasswordBtn').addEventListener('click', function() {
+  const passwordSection = document.getElementById('passwordSection');
+  if (passwordSection.style.display === 'none') {
+    passwordSection.style.display = 'block';
+    this.textContent = 'Cancel Password Change';
+  } else {
+    passwordSection.style.display = 'none';
+    this.textContent = 'Change Password';
+  }
+});
+</script>
+{% endblock %}

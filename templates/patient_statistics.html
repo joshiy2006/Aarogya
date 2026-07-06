@@ -1,0 +1,38 @@
+{% extends "patient_base.html" %}
+{% block title %}Patient Statistics{% endblock %}
+
+{% block content %}
+<h2>Treatment History (By Diagnosis)</h2>
+
+<canvas id="treatmentChart" width="500" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const labels = JSON.parse(`{{ labels | tojson | safe }}`);
+    const values = JSON.parse(`{{ values | tojson | safe }}`);
+
+    const ctx = document.getElementById('treatmentChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Number of Treatments by Diagnosis",
+                data: values
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+});
+</script>
+{% endblock %}

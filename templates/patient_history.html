@@ -1,0 +1,184 @@
+{% extends "patient_base.html" %}
+{% block title %}My Medical History{% endblock %}
+
+{% block content %}
+<div class="history-page">
+  <h2>Your Medical & Appointment History</h2>
+
+  {% if not history %}
+    <p class="no-history">No appointments found.</p>
+  {% else %}
+    <div class="history-list">
+      {% for appt in history %}
+      <div class="history-card">
+        <div class="history-header">
+          <div class="appt-left">
+            <div class="appt-date">
+              {{ appt.appointment_date.strftime('%Y-%m-%d') if appt.appointment_date else 'Unknown date' }}
+            </div>
+            <div class="appt-time">{{ appt.time if appt.time else 'N/A' }}{% if appt.time in ['9-10','11-12'] %} AM{% else %} PM{% endif %}</div>
+          </div>
+          <div class="appt-mid">
+            <div class="doctor-name">Dr. {{ appt.doctor_name }}</div>
+            <div class="appt-status"><strong>Status:</strong> {{ appt.status or 'N/A' }}</div>
+          </div>
+        </div>
+
+        <div class="treatments-section">
+          {% if appt.treatments and appt.treatments|length > 0 %}
+            <h4>Treatment{{ appt.treatments|length > 1 and 's' or '' }}</h4>
+            <ul class="treatment-list">
+              {% for t in appt.treatments %}
+              <li class="treatment-item">
+                <div class="t-left">
+                  <div class="t-label"><strong>Diagnosis:</strong></div>
+                  <div class="t-value">{{ t.diagnosis or '—' }}</div>
+                </div>
+                <div class="t-right">
+                  <div class="t-label"><strong>Prescription:</strong></div>
+                  <div class="t-value">{{ t.prescription or '—' }}</div>
+
+                  <div class="t-label"><strong>Notes:</strong></div>
+                  <div class="t-value">{{ t.notes or '—' }}</div>
+
+                  {% if t.timestamp %}
+                    <div class="t-meta">Recorded: {{ t.timestamp.strftime('%Y-%m-%d %H:%M') }}</div>
+                  {% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="no-treatment">No treatment records for this appointment.</div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+<style>
+
+.history-page {
+  max-width: 980px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.no-history {
+  text-align: center;
+  padding: 30px 0;
+  color: #666;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.history-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  display: block;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.appt-left {
+  min-width: 150px;
+  color: #0d4b52;
+  font-weight: 600;
+}
+
+.appt-date {
+  font-size: 1.05rem;
+}
+
+.appt-time {
+  color: #4b4b4b;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.appt-mid {
+  flex: 1;
+}
+
+.doctor-name {
+  font-size: 1.15rem;
+  color: #0d4b52;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.appt-status {
+  color: #333;
+}
+
+.treatments-section {
+  margin-top: 10px;
+  border-top: 1px dashed #e6e6e6;
+  padding-top: 12px;
+}
+
+.treatment-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.treatment-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 10px;
+  background: #fbfcfd;
+  border-radius: 6px;
+}
+
+.t-left {
+  min-width: 160px;
+  font-weight: 600;
+  color: #0b575f;
+}
+
+.t-right {
+  flex: 1;
+}
+
+.t-label {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.t-value {
+  margin-bottom: 6px;
+  color: #222;
+}
+
+.t-meta {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.no-treatment {
+  color: #666;
+  font-style: italic;
+  padding: 8px 0;
+}
+</style>
+
+{% endblock %}

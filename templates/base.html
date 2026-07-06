@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <title>Hospital Management System</title>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="">Home</a></li>
+                    <li><a href="{{ url_for('auth_bp.login') }}">Login</a></li>
+                    <li><a href="{{ url_for('auth_bp.register') }}">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+    </header>
+    <div class="body">
+        <div class="text-container">
+            <div class="text">
+                Welcome to Hospital Management System!
+            </div>
+        </div>
+    </div>
+</body>
+</html>

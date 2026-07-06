@@ -1,0 +1,113 @@
+{% extends 'doctor_base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Treatment History for {{ patient.name }}</h2>
+  
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+  <div class="treatment-card">
+  <form method="POST" class="treatment-form" >
+    
+    <label for="appointment_id">Select Appointment</label>
+    <select name="appointment_id" required>
+      {% for appt in appointments %}
+      <option value="{{ appt.appointment_id }}">
+        {{ appt.appointment_date.strftime('%Y-%m-%d') }} — {{ appt.appointment_time }}
+      </option>
+      {% endfor %}
+    </select>
+
+    <label>Diagnosis</label>
+    <textarea name="diagnosis" required></textarea>
+
+    <label>Prescription</label>
+    <textarea name="prescription"></textarea>
+
+    <label>Notes</label>
+    <textarea name="notes"></textarea>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-success">Add Treatment</button>
+    </div>
+
+  </form>
+</div>
+
+
+  <hr>
+  <h4>Past Treatment Records</h4>
+
+  {% if treatment_history %}
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Diagnosis</th>
+        <th>Prescription</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for treatment in treatment_history %}
+      <tr>
+      <td>
+        {{ treatment.appointment.appointment_date.strftime('%Y-%m-%d') }}
+      </td>
+
+        <td>{{ treatment.diagnosis }}</td>
+        <td>{{ treatment.prescription }}</td>
+        <td>{{ treatment.notes }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No past treatments found.</p>
+  {% endif %}
+</div>
+<style>
+
+.flash-messages {
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.alert {
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: 500;
+}
+
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+
+.alert-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+</style>
+{% endblock %}

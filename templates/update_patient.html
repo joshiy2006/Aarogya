@@ -1,0 +1,48 @@
+{% extends "admin_base.html" %}
+
+{% block title %}Update Patient{% endblock %}
+
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+<div class="form-container">
+  <h2>Edit Patient</h2>
+
+  <form method="POST" action="{{ url_for('admin.update_patient', patient_id=patient.patient_id) }}" class="update-form">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="{{ patient.name }}" required>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" value="{{ patient.age }}" min="0">
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender">
+      <option value="Male" {% if patient.gender == 'Male' %}selected{% endif %}>Male</option>
+      <option value="Female" {% if patient.gender == 'Female' %}selected{% endif %}>Female</option>
+      <option value="Other" {% if patient.gender == 'Other' %}selected{% endif %}>Other</option>
+    </select>
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" name="phone" value="{{ patient.phone }}" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Phone number must be exactly 10 digits">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="{{ patient.email }}">
+
+    <label for="address">Address</label>
+    <textarea id="address" name="address" rows="3">{{ patient.address }}</textarea>
+
+    <button type="submit">Update Patient</button>
+  </form>
+
+  <div class="back-link">
+    <a href="{{ url_for('admin.admin_patients') }}">← Back to Patients</a>
+  </div>
+</div>
+{% endblock %}

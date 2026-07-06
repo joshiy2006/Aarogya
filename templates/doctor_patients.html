@@ -1,0 +1,54 @@
+{% extends 'doctor_base.html' %}
+{% block content %}
+<div class="doctor-container">
+  <h2 class="page-title">Assigned Patients</h2>
+  
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <table class="doctor-table">
+    <thead>
+      <tr>
+        <th>Patient ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Phone</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      {% if patients|length == 0 %}
+      <tr class="no-data-row">
+        <td colspan="6">No patients assigned.</td>
+      </tr>
+      {% else %}
+        {% for patient in patients %}
+        <tr>
+          <td>{{ patient.patient_id }}</td>
+          <td>{{ patient.name }}</td>
+          <td>{{ patient.age }}</td>
+          <td>{{ patient.gender }}</td>
+          <td>{{ patient.phone }}</td>
+          <td>
+            <a href="{{ url_for('doctor.update_treatment', doctor_id=doctor_id, patient_id=patient.patient_id) }}"
+               class="action-btn">
+              Update Treatment
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      {% endif %}
+
+    </tbody>
+  </table>
+</div>
+{% endblock %}

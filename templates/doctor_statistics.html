@@ -1,0 +1,52 @@
+{% extends "doctor_base.html" %}
+
+{% block title %}Doctor Statistics{% endblock %}
+
+{% block content %}
+
+<h2>Appointment Distribution</h2>
+
+<div style="width: 80%; margin:auto;">
+    <canvas id="appointmentsChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script id="labelsData" type="application/json">
+    {{ labels | tojson }}
+</script>
+
+<script id="valuesData" type="application/json">
+    {{ values | tojson }}
+</script>
+
+<script>
+
+    const labels = JSON.parse(document.getElementById("labelsData").textContent);
+    const values = JSON.parse(document.getElementById("valuesData").textContent);
+
+    const ctx = document.getElementById("appointmentsChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Appointments per Day",
+                data: values,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

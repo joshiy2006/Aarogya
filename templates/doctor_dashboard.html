@@ -1,0 +1,31 @@
+{% extends "doctor_base.html" %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+<h2>Dashboard Summary</h2>
+
+<div class="cards">
+  <div class="card">
+    <h3>Today's appointments</h3>
+    <p>{{ todays_appointments }}</p>
+  </div>
+  <div class="card">
+    <h3>Weekly appointments</h3>
+    <p>{{ weekly_appointments }}</p>
+  </div>
+  <div class="card">
+    <h3>Patients assigned</h3>
+    <p>{{ patients_assigned }}</p>
+  </div>
+</div>
+{% endblock %}

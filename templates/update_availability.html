@@ -1,0 +1,62 @@
+{% extends "doctor_base.html" %}
+{% block content %}
+
+<div class="availability-wrapper">
+    <div class="availability-card">
+        <h2 class="availability-title">Update Availability</h2>
+        <p class="availability-subtitle">Set your availability for the next 7 days</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        <form method="POST" class="availability-form">
+            <table class="availability-table">
+                <thead>
+                    <tr>
+                        <th style="color: white;">Date</th>
+                        <th style="color: white;">Morning Slots (max 2)</th>
+                        <th style="color: white;">Evening Slots (max 3)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for date in next_week %}
+                        {% set avail = availability_data.get(date) %}
+                        <tr>
+                            <td class="date-cell">{{ date.strftime('%A, %d %B %Y') }}</td>
+                            <td>
+                                <label><input type="checkbox" name="slot_{{ date }}_9_10" {% if avail and '9-10' in avail.morning_slots %}checked{%
+                                        endif %}> 9–10 AM</label><br>
+                            
+                                <label><input type="checkbox" name="slot_{{ date }}_11_12" {% if avail and '11-12' in avail.morning_slots
+                                        %}checked{% endif %}> 11–12 AM</label>
+                            </td>
+                            
+                            <td>
+                                <label><input type="checkbox" name="slot_{{ date }}_4_5" {% if avail and '4-5' in avail.evening_slots %}checked{%
+                                        endif %}> 4–5 PM</label><br>
+                            
+                                <label><input type="checkbox" name="slot_{{ date }}_5_6" {% if avail and '5-6' in avail.evening_slots %}checked{%
+                                        endif %}> 5–6 PM</label><br>
+                            
+                                <label><input type="checkbox" name="slot_{{ date }}_6_7" {% if avail and '6-7' in avail.evening_slots %}checked{%
+                                        endif %}> 6–7 PM</label>
+                            </td>
+
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="submit-container">
+                <button type="submit" class="submit-btn">Save Availability</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

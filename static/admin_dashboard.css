@@ -1,0 +1,921 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.navbar {
+  background-color: #00667D;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h2 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+.admin-menu {
+  text-align: center;
+  background-color: white;
+  padding: 20px 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.admin-menu .btn {
+  display: inline-block;
+  background-color: #00667D;
+  color: white;
+  padding: 10px 18px;
+  margin: 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  border: none;
+}
+
+.admin-menu .btn:hover {
+  background-color: #004d5e;
+  transform: translateY(-2px);
+}
+
+/* ===== Dashboard Summary Section ===== */
+.dashboard {
+  padding: 40px;
+  text-align: center;
+}
+
+.dashboard h3 {
+  color: #004d5e;
+  font-size: 1.4em;
+  margin-bottom: 25px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  width: 230px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+  color: #00667D;
+  margin-bottom: 10px;
+  font-size: 1.1em;
+}
+
+.card p {
+  font-size: 2em;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ===== Flash Messages ===== */
+.flash-messages {
+  width: 90%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.alert {
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Success Message */
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Error Message */
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Info Message */
+.alert-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* ===== Doctor Page Controls ===== */
+.doctor-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.add-btn {
+  background-color: #007a91;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.add-btn:hover {
+  background-color: #005f70;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-form input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95em;
+}
+
+.search-form button {
+  background-color: #00667D;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.search-form button:hover {
+  background-color: #004d5e;
+}
+
+/* ===== Doctor List Table ===== */
+.doctor-list {
+  width: 90%;
+  margin: 20px auto 60px auto;
+  overflow-x: auto;
+}
+
+.doctor-list table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.doctor-list th, .doctor-list td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.doctor-list th {
+  background-color: #00667D;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  letter-spacing: 0.5px;
+}
+
+.doctor-list tr:hover {
+  background-color: #f1f1f1;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 5px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9em;
+  margin-right: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.action-btn.update {
+  background-color: #007a91;
+}
+
+.action-btn.update:hover {
+  background-color: #005f70;
+}
+
+.action-btn.delete {
+  background-color: #d9534f;
+}
+
+.action-btn.delete:hover {
+  background-color: #b52b27;
+}
+
+/* ===== Add / Edit Form Styles ===== */
+.form-container {
+  background-color: #ffffff;
+  width: 420px;
+  margin: 60px auto;
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 102, 125, 0.25);
+  text-align: center;
+}
+
+.form-container h2 {
+  font-size: 1.8rem;
+  color: #00667D;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.form-container label {
+  display: block;
+  color: #00667D;
+  text-align: left;
+  font-weight: 500;
+  margin: 10px 0 5px 0;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"],
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 15px;
+  border: 1.5px solid #b8d6db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: 0.3s ease;
+  background-color: #fefefe;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+  border-color: #00889c;
+  outline: none;
+  box-shadow: 0 0 4px rgba(0, 102, 125, 0.25);
+}
+
+.form-container button {
+  width: 100%;
+  background-color: #00667D;
+  color: #ffffff;
+  border: none;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.form-container button:hover {
+  background-color: #00889c;
+}
+
+.extra-links {
+  margin-top: 1rem;
+}
+
+.extra-links a {
+  color: #00667D;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.2s ease;
+}
+
+.extra-links a:hover {
+  text-decoration: underline;
+}
+
+.flash-messages {
+  margin: 15px auto;
+  width: 90%;
+  max-width: 400px;
+}
+
+
+/* ===== Add Doctor Form ===== */
+.form-container {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+  color: #00667D;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-container label {
+  display: block;
+  color: #004d5e;
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 15px;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #b8d6db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.form-container select[multiple] {
+  height: 120px;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+  border-color: #00667D;
+  outline: none;
+}
+
+.form-container .hint {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.form-container button {
+  margin-top: 20px;
+  width: 100%;
+  background-color: #00667D;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.form-container button:hover {
+  background-color: #004d5e;
+}
+
+/* ===== Doctor Profile Page ===== */
+.doctor-profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background-color: #f4fafb;
+}
+
+.doctor-profile-card {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 102, 125, 0.2);
+  max-width: 500px;
+  width: 100%;
+}
+
+.doctor-profile-card h2 {
+  color: #00667D;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.6em;
+}
+
+.profile-details p {
+  font-size: 1rem;
+  margin: 10px 0;
+  color: #333;
+}
+
+.profile-details strong {
+  color: #00667D;
+}
+
+.profile-actions {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.btn-back,
+.btn-edit {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #00667D;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin: 0 10px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn-back:hover,
+.btn-edit:hover {
+  background-color: #004d5e;
+}
+
+/* ===== Edit Doctor Form ===== */
+.doctor-form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background-color: #f4fafb;
+}
+
+.doctor-form-card {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 102, 125, 0.2);
+  max-width: 500px;
+  width: 100%;
+}
+
+.doctor-form-card h2 {
+  color: #00667D;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.6em;
+}
+
+.doctor-form label {
+  display: block;
+  color: #00667D;
+  font-weight: 600;
+  margin: 12px 0 6px 0;
+}
+
+.doctor-form input,
+.doctor-form select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #b8d6db;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  background-color: #fff;
+  transition: 0.3s ease;
+}
+
+.doctor-form select[multiple] {
+  height: 120px;
+  overflow-y: auto;
+}
+
+.doctor-form button {
+  width: 100%;
+  background-color: #00667D;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.doctor-form button:hover {
+  background-color: #004d5e;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.form-actions .btn-back {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #999;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.form-actions .btn-back:hover {
+  background-color: #777;
+}
+
+.doctor-profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.doctor-profile-card {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  width: 480px;
+  text-align: center;
+}
+
+.doctor-profile-card h2 {
+  color: #00667D;
+  margin-bottom: 25px;
+  font-size: 1.6em;
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 25px;
+}
+
+.profile-table th,
+.profile-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  font-size: 1em;
+}
+
+.profile-table th {
+  color: #00667D;
+  width: 35%;
+  text-align: left;
+}
+
+.profile-table td {
+  color: #333;
+}
+
+.doctor-buttons {
+  display: flex;
+  justify-content: space-evenly;
+  margin-top: 15px;
+}
+
+.btn {
+  background-color: #00667D;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #004d5e;
+}
+
+.back-btn {
+  background-color: #007a91;
+}
+
+.back-btn:hover {
+  background-color: #005f70;
+}
+
+.edit-btn {
+  background-color: #00667D;
+}
+
+.edit-btn:hover {
+  background-color: #004d5e;
+}
+
+.form-container {
+  background: #ffffff;
+  width: 400px;
+  margin: 80px auto;
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 102, 125, 0.25);
+  text-align: center;
+}
+
+.form-container h2 {
+  color: #00667D;
+  margin-bottom: 1.5rem;
+}
+
+.update-form label {
+  display: block;
+  color: #00667D;
+  font-weight: 500;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.update-form input[type="text"],
+.update-form input[type="email"],
+.update-form input[type="number"],
+.update-form select,
+.update-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 5px;
+  border: 1.5px solid #b8d6db;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.update-form input:focus,
+.update-form select:focus,
+.update-form textarea:focus {
+  border-color: #00667D;
+  outline: none;
+}
+
+.update-form button {
+  width: 100%;
+  background-color: #00667D;
+  color: #ffffff;
+  border: none;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+.update-form button:hover {
+  background-color: #00889c;
+}
+
+.back-link {
+  margin-top: 15px;
+}
+
+.back-link a {
+  color: #00667D;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+
+.card {
+  border-radius: 12px;
+}
+.table-hover tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* appointment page*/
+.container-fluid {
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.card {
+    border-radius: 12px;
+    border: none;
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 14px 20px;
+    font-weight: 600;
+}
+
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.table th {
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-size: 15px;
+}
+
+.table td {
+    text-align: center;
+    padding: 12px 10px;
+    vertical-align: middle !important;
+    font-size: 15px;
+}
+
+
+.table-hover tbody tr:hover {
+    background-color: #f3f9ff !important;
+}
+
+.table-bordered > :not(caption) > * > * {
+    border-width: 1px;
+}
+
+.badge {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.badge.bg-primary {
+    background-color: #007bff !important;
+}
+
+.badge.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+
+.col-lg-10 .card {
+    margin-bottom: 25px;
+}
+
+
+.table th, .table td {
+    font-size: 15px;
+}
+
+
+h2.text-center {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+
+.appointments-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+.page-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: #333;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.upcoming-title {
+    color: #0c7a51;
+}
+
+.past-title {
+    color: #666;
+}
+
+.appointment-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 35px 0;
+}
+
+.appointment-item {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.appointment-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.appt-primary {
+    font-size: 17px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 500;
+}
+
+.appt-arrow {
+    opacity: 0.5;
+}
+
+
+.appt-secondary {
+    font-size: 14px;
+    display: flex;
+    gap: 15px;
+    color: #555;
+}
+
+
+.appt-status {
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-booked {
+    background: #0c7a51;
+    color: white;
+}
+
+.status-past {
+    background: #888;
+    color: white;
+}
+
+.empty-msg {
+    color: #777;
+    font-style: italic;
+    padding-left: 5px;
+}
+
+
+/* TABLE STYLING */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+thead {
+    background: #006680;
+    color: white;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+
+tbody tr:hover {
+    background: #f5f9fb;
+}

@@ -1,0 +1,56 @@
+{% extends "patient_base.html" %}
+
+{% block title %}Patient - Doctors{% endblock %}
+
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+<div class="doctor-controls">
+  <form method="GET" action="{{ url_for('patient.patient_doctors') }}" class="search-form">
+    <input type="text" name="patient_input" placeholder="Search doctors..." value="{{ request.args.get('patient_input', '') }}">
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<div class="doctor-list">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doctor in doctors %}
+      <tr>
+        <td>{{ doctor.doctor_id }}</td>
+        <td>{{ doctor.name }}</td>
+        <td>{{ doctor.departments | map(attribute='dept_name') | join(', ') }}</td>
+        <td>{{ doctor.email }}</td>
+        <td>{{ doctor.phone }}</td>
+        <td>
+          <a href="{{ url_for('patient.patient_view_doctor', doctor_id=doctor.doctor_id) }}" class="action-btn update">View</a>
+          <a href="{{ url_for('patient.check_availability', patient_id=session['patient_id'], doctor_id=doctor.doctor_id) }}" class="action-btn update">Availability</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" style="text-align:center;">No doctors found.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

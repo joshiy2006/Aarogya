@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Doctor Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='doctor_dashboard.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h2 class="doctor-dashboard">Doctor Dashboard</h2>
+        <div class="nav-links">
+            <a href="{{ url_for('doctor.doctor_dashboard', doctor_id=session['doctor_id']) }}">Dashboard</a>
+            <a href="{{ url_for('doctor.doctor_appointments', doctor_id=session['doctor_id']) }}">Appointments</a>
+            <a href="{{ url_for('doctor.doctor_patients', doctor_id=session['doctor_id']) }}">Patients</a>
+            <a href="{{ url_for('doctor.update_availability', doctor_id=session['doctor_id']) }}">Update Availability</a>
+            <a href="{{ url_for('doctor.doctor_statistics', doctor_id=session['doctor_id']) }}">Statistics</a>
+            <a href="{{ url_for('doctor.doctor_profile', doctor_id=session['doctor_id']) }}">Profile</a>
+            <a href="{{ url_for('auth_bp.log_out') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends 'admin_base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Treatment History for {{ patient.name }}</h2>
+  
+{% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+  {% if treatment_history %}
+  <table class="table table-bordered mt-3">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Diagnosis</th>
+        <th>Prescription</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for treatment in treatment_history %}
+      <tr>
+      <td>
+        {{ treatment.appointment.appointment_date.strftime('%Y-%m-%d') }}
+      </td>
+
+        <td>{{ treatment.diagnosis }}</td>
+        <td>{{ treatment.prescription }}</td>
+        <td>{{ treatment.notes }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No past treatments found.</p>
+  {% endif %}
+</div>
+{% endblock %}

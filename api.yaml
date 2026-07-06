@@ -1,0 +1,246 @@
+openapi: 3.0.0
+info:
+  title: Hospital Management System API
+  version: 1.0.0
+  description: API documentation for Doctors, Patients, and Appointments.
+
+servers:
+  - url: http://localhost:5000/api
+    description: Local development server
+
+paths:
+
+  /doctors:
+    get:
+      summary: Get all doctors
+      tags: [Doctors]
+      responses:
+        '200':
+          description: List of doctors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Doctor'
+
+    post:
+      summary: Add a new doctor
+      tags: [Doctors]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DoctorCreate'
+      responses:
+        '201':
+          description: Doctor added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+
+  /patients:
+    get:
+      summary: Get all patients
+      tags: [Patients]
+      responses:
+        '200':
+          description: List of patients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+
+    post:
+      summary: Add a new patient
+      tags: [Patients]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientCreate'
+      responses:
+        '201':
+          description: Patient added successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+
+  
+  /appointments:
+    get:
+      summary: Get all appointments
+      tags: [Appointments]
+      responses:
+        '200':
+          description: List of appointments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appointment'
+
+    post:
+      summary: Create a new appointment
+      tags: [Appointments]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentCreate'
+      responses:
+        '201':
+          description: Appointment created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        '400':
+          description: Invalid date format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
+
+components:
+  schemas:
+
+    Doctor:
+      type: object
+      properties:
+        doctor_id:
+          type: integer
+        doctor_uid:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+
+    DoctorCreate:
+      type: object
+      required:
+        - doctor_uid
+        - name
+        - email
+        - phone
+        - password
+      properties:
+        doctor_uid:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        password:
+          type: string
+          format: password
+
+    Patient:
+      type: object
+      properties:
+        patient_id:
+          type: integer
+        patient_uid:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        gender:
+          type: string
+        age:
+          type: integer
+
+    PatientCreate:
+      type: object
+      required:
+        - patient_uid
+        - name
+        - email
+        - phone
+        - password
+        - gender
+        - age
+      properties:
+        patient_uid:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        password:
+          type: string
+          format: password
+        gender:
+          type: string
+        age:
+          type: integer
+        address:
+          type: string
+
+    Appointment:
+      type: object
+      properties:
+        appointment_id:
+          type: integer
+        doctor_id:
+          type: integer
+        patient_id:
+          type: integer
+        date:
+          type: string
+          format: date
+        slot:
+          type: string
+        status:
+          type: string
+
+    AppointmentCreate:
+      type: object
+      required:
+        - doctor_id
+        - patient_id
+        - appointment_date
+        - slot
+      properties:
+        doctor_id:
+          type: integer
+        patient_id:
+          type: integer
+        appointment_date:
+          type: string
+          format: date
+          example: "2025-01-20"
+        slot:
+          type: string
+          example: "5 PM"

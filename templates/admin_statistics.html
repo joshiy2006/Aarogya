@@ -1,0 +1,173 @@
+{% extends "admin_base.html" %}
+{% block title %}Admin Statistics{% endblock %}
+
+{% block content %}
+<div class="stats-container">
+  <h2 class="statistics">Admin Dashboard Statistics</h2>
+
+ <style>
+  .charts-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 40px;
+  }
+
+  .chart-card {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px 30px;
+    text-align: center;
+    width: 300px;          
+    height: 300px;         
+    transition: transform 0.2s ease;
+  }
+
+  .chart-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .chart-card canvas {
+    width: 100% !important;
+    height: 220px !important;
+  }
+</style>
+
+<div class="charts-container">
+  <div class="chart-card">
+    <canvas id="appointmentChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <canvas id="doctorChart"></canvas>
+  </div>
+  <div class="chart-card">
+    <canvas id="patientChart"></canvas>
+  </div>
+</div>
+
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // Convert Jinja variables to JS numbers safely
+  const activeDoctors = Number("{{ active_doctors }}");
+  const inactiveDoctors = Number("{{ inactive_doctors }}");
+  const activePatients = Number("{{ active_patients }}");
+  const inactivePatients = Number("{{ inactive_patients }}");
+  const upcomingAppointments = Number("{{ upcoming_appointments }}");
+  const pastAppointments = Number("{{ past_appointments }}");
+
+  // === Appointment Chart ===
+  const apptCtx = document.getElementById('appointmentChart').getContext('2d');
+  new Chart(apptCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Upcoming', 'Past'],
+      datasets: [{
+        data: [upcomingAppointments, pastAppointments],
+        backgroundColor: ['#009688', '#80CBC4'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { position: 'bottom' },
+        title: { display: true, text: 'Appointment Distribution' }
+      }
+    }
+  });
+
+  // === Doctor Chart ===
+  const doctorCtx = document.getElementById('doctorChart').getContext('2d');
+  new Chart(doctorCtx, {
+    type: 'pie',
+    data: {
+      labels: ['Active Doctors', 'Inactive Doctors'],
+      datasets: [{
+        data: [activeDoctors, inactiveDoctors],
+        backgroundColor: ['#00897B', '#B2DFDB'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { position: 'bottom' },
+        title: { display: true, text: 'Doctor Activity' }
+      }
+    }
+  });
+
+  // === Patient Chart ===
+  const patientCtx = document.getElementById('patientChart').getContext('2d');
+  new Chart(patientCtx, {
+    type: 'pie',
+    data: {
+      labels: ['Active Patients', 'Inactive Patients'],
+      datasets: [{
+        data: [activePatients, inactivePatients],
+        backgroundColor: ['#00796B', '#C8E6C9'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { position: 'bottom' },
+        title: { display: true, text: 'Patient Activity' }
+      }
+    }
+  });
+</script>
+
+<style>
+.stats-container {
+  text-align: center;
+  padding: 40px;
+  font-family: Arial, sans-serif;
+}
+
+statistics {
+  margin-bottom: 30px;
+  color: black;
+}
+
+.summary-cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: #f2f2f2;
+  padding: 20px 40px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  width: 200px;
+}
+
+.stat-card h4 {
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.stat-card p {
+  font-size: 1.8em;
+  margin: 0;
+  color: #009688;
+  font-weight: bold;
+}
+
+.chart-section {
+  max-width: 400px;
+  margin: 0 auto;
+}
+</style>
+
+{% endblock %}

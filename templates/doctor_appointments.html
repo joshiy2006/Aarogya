@@ -1,0 +1,197 @@
+{% extends "doctor_base.html" %}
+{% block title %}Doctor Appointments{% endblock %}
+{% block content %}
+
+<div class="appointments-container">
+  <h2>My Appointments</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+      <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+  <!-- Toggle Buttons -->
+  <div class="appointment-toggle">
+    <button id="dailyBtn" class="toggle-btn active">Daily</button>
+    <button id="weeklyBtn" class="toggle-btn">Weekly</button>
+  </div>
+
+  <!-- Daily Appointments -->
+  <div id="dailyAppointments" class="appointment-list">
+    <h3>Today's Appointments</h3>
+    
+    {% if daily_appointments %}
+      <table>
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in daily_appointments %}
+          <tr>
+            <td>{{ appt.patient.name }}</td>
+            <td>{{ appt.appointment_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ appt.time if appt.time else 'N/A' }}{% if appt.time in ['9-10','11-12'] %} AM{% else %} PM{% endif %}</td>
+
+            <td>{{ appt.status }}</td>
+            <td>
+              {% if appt.status not in ['Completed', 'Cancelled'] %}
+              <form method="POST" action="{{ url_for('doctor.update_appointment_status', appointment_id=appt.appointment_id) }}"
+                style="display:flex; gap:10px;">
+              
+                <button type="submit" name="status" value="Completed" class="action-btn complete">
+                  Complete
+                </button>
+              
+                <button type="submit" name="status" value="Cancelled" class="action-btn cancel">
+                  Cancel
+                </button>
+              
+              </form>
+
+              {% else %}
+                <span class="status-badge {{ appt.status|lower }}">{{ appt.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-appointments">No appointments today.</p>
+    {% endif %}
+  </div>
+
+  <!-- Weekly Appointments -->
+  <div id="weeklyAppointments" class="appointment-list hidden">
+    <h3>This Week's Appointments</h3>
+    {% if weekly_appointments %}
+      <table>
+        <thead>
+          <tr>
+            <th>Patient Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in weekly_appointments %}
+          <tr>
+            <td>{{ appt.patient.name }}</td>
+            <td>{{ appt.appointment_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ appt.time if appt.time else 'N/A' }}{% if appt.time in ['9-10','11-12'] %} AM{% else %} PM{% endif %}</td>
+            <td>{{ appt.status }}</td>
+            <td>
+              {% if appt.status not in ['Completed', 'Cancelled'] %}
+              <form method="POST" action="{{ url_for('doctor.update_appointment_status', appointment_id=appt.appointment_id) }}"
+                style="display:flex; gap:10px;">
+              
+                <button type="submit" name="status" value="Completed" class="action-btn complete">
+                  Complete
+                </button>
+              
+                <button type="submit" name="status" value="Cancelled" class="action-btn cancel">
+                  Cancel
+                </button>
+              
+              </form>
+              {% else %}
+                <span class="status-badge {{ appt.status|lower }}">{{ appt.status }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="no-appointments">No appointments this week.</p>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  const dailyBtn = document.getElementById('dailyBtn');
+  const weeklyBtn = document.getElementById('weeklyBtn');
+  const dailyAppointments = document.getElementById('dailyAppointments');
+  const weeklyAppointments = document.getElementById('weeklyAppointments');
+
+  dailyBtn.addEventListener('click', () => {
+    dailyAppointments.classList.remove('hidden');
+    weeklyAppointments.classList.add('hidden');
+    dailyBtn.classList.add('active');
+    weeklyBtn.classList.remove('active');
+  });
+
+  weeklyBtn.addEventListener('click', () => {
+    weeklyAppointments.classList.remove('hidden');
+    dailyAppointments.classList.add('hidden');
+    weeklyBtn.classList.add('active');
+    dailyBtn.classList.remove('active');
+  });
+</script>
+
+<style>
+  .action-container {
+    display: flex;
+    align-items: center;
+}
+
+.action-btn {
+    width: 100px;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+.action-btn.complete {
+    background-color: #28a745;
+    color: white;
+}
+
+.action-btn.cancel {
+    background-color: #d9534f;
+    color: white;
+}
+
+.status-badge {
+    width: 100px;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    display: inline-block;
+}
+
+.status-badge.completed {
+    background-color: #28a745;
+    color: white;
+}
+
+.status-badge.cancelled {
+    background-color: #d9534f;
+    color: white;
+}
+
+.status-badge.booked {
+    background-color: #0275d8;
+    color: white;
+}
+
+</style>
+
+{% endblock %}
